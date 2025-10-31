@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 Game Duel Pemain 🎮</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      color: #fff;
+      font-family: 'Press Start 2P', cursive;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-shadow: 0 0 10px #9b5de5, 0 0 20px #f15bb5;
+      letter-spacing: 1px;
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    .arena {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 60px;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,255,255,0.1);
+      padding: 40px 60px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .pemain {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 15px;
+      width: 240px;
+      transition: 0.3s;
+    }
+
+    .pemain:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00ffcc88;
+    }
+
+    .pemain h2 {
+      font-size: 12px;
+      color: #ffcb77;
+      text-shadow: 0 0 5px #ffcb77;
+    }
+
+    .pemain p {
+      font-size: 10px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+      padding: 10px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 3px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background: #0ff;
+      color: #000;
+      transform: scale(1.1);
+    }
+
+    button:disabled {
+      background: #444;
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .inventory {
+      margin-top: 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 8px;
+    }
+
+    .inventory h3 {
+      font-size: 8px;
+      color: #00ffcc;
+      margin-bottom: 5px;
+    }
+
+    #status {
+      margin-top: 30px;
+      height: 150px;
+      width: 80%;
+      max-width: 600px;
+      overflow-y: auto;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 8px;
+      text-align: left;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #ff00c8; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>🎮 Game Duel Pemain 🎮</h1>
+
+  <div class="arena">
+    <!-- Pemain 1 -->
+    <div class="pemain">
+      <h2>🧍 Andi</h2>
+      <p>Energi: <span id="energi1">10</span></p>
+      <button onclick="pemain1.makan(2)">🍗 Makan</button>
+      <button onclick="pemain1.serang(pemain2)">⚔️ Serang Donny</button>
+      <div class="inventory">
+        <h3>🧰 Senjata Andi</h3>
+        <div id="inv1"></div>
+      </div>
+    </div>
+
+    <!-- Pemain 2 -->
+    <div class="pemain">
+      <h2>🧍 Donny</h2>
+      <p>Energi: <span id="energi2">11</span></p>
+      <button onclick="pemain2.makan(2)">🍗 Makan</button>
+      <button onclick="pemain2.serang(pemain1)">⚔️ Serang Andi</button>
+      <div class="inventory">
+        <h3>🧰 Senjata Donny</h3>
+        <div id="inv2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="status"></div>
+
+  <!-- Hubungkan file JS -->
+  <script src="gamebaru.js"></script>
+</body>
+</html>
